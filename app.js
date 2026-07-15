@@ -1,11 +1,48 @@
-﻿const express = require("express");
-const cors = require("cors");
-const mongoose = require("mongoose");
+﻿const express=require("express")
+const cors=require("cors")
+const mongoose=require("mongoose")
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+const app=express()
+app.use(cors())
+app.use(express.json())
 
-app.listen(3000, () => {
-    console.log("server started");
-});
+mongoose.connect("mongodb://neeha:neeha123@ac-8g72doc-shard-00-00.pg0x2ra.mongodb.net:27017,ac-8g72doc-shard-00-01.pg0x2ra.mongodb.net:27017,ac-8g72doc-shard-00-02.pg0x2ra.mongodb.net:27017/nssdb?ssl=true&replicaSet=atlas-2j5jph-shard-0&authSource=admin&appName=Cluster0").then(
+    () => {
+        console.log("Mongodb connected")
+    }
+).catch(
+    (error) => {
+        console.log(error)
+    }
+);
+
+const Hack=mongoose.model("NSS Entry",new mongoose.Schema(
+    {
+        volunteerid: String,
+        fullname: String,
+        email: String,
+        phone: String,
+        dateofbirth: String,
+        gender: String,
+        bloodgroup: String,
+        department: String,
+        yearofstudy: String,
+        campname: String,
+        hourscompleted: String,
+        address: String,
+        unitnumber: String
+    }
+))
+
+
+app.post("/add-volunteer",async (req,res)=>{
+    await Hack.create(req.body)
+    res.json({"status":"success"})
+})
+
+
+
+
+app.listen(3000,() => {
+    console.log("server started")
+})
