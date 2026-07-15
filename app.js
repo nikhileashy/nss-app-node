@@ -1,4 +1,4 @@
-﻿const express=require("express")
+const express=require("express")
 const cors=require("cors")
 const mongoose=require("mongoose")
 
@@ -41,6 +41,10 @@ app.post("/add-volunteer",async (req,res)=>{
 })
 
 
+app.post("/view-volunteer", async (req, res) => {
+    const hacks = await Hack.find()
+    res.json(hacks)
+})
 
 
 app.listen(3000,() => {
